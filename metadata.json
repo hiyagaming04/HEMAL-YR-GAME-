@@ -1,0 +1,6 @@
+{
+  "name": "Phone History",
+  "description": "Clean native Android app with Google Sign-In to save private phone checkup snapshots and history notes to the cloud.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

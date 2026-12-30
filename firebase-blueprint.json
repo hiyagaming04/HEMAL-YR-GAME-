@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile for an authenticated user backing up phone history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown in the app header (1-80 chars)."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Optional private account email address (max 160 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account record was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account record was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "PhoneHistoryEntry": {
+      "title": "PhoneHistoryEntry",
+      "description": "A saved phone checkup snapshot, maintenance note, or event log belonging to a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "entryType": {
+          "type": "string",
+          "enum": ["CHECKUP", "NOTE", "EVENT"],
+          "description": "Category of the saved phone history record."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short heading for the history entry (1-80 chars)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Detailed description or note text (0-500 chars)."
+        },
+        "deviceModel": {
+          "type": "string",
+          "description": "Device manufacturer and model name (0-80 chars)."
+        },
+        "androidVersion": {
+          "type": "string",
+          "description": "Android OS release version string (0-40 chars)."
+        },
+        "batteryPercent": {
+          "type": "integer",
+          "description": "Optional battery charge level from 0 to 100."
+        },
+        "charging": {
+          "type": "boolean",
+          "description": "Optional flag indicating whether the phone was charging."
+        },
+        "freeStorageMb": {
+          "type": "integer",
+          "description": "Optional free internal storage in MB (>= 0)."
+        },
+        "freeRamMb": {
+          "type": "integer",
+          "description": "Optional available memory in MB (>= 0)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when entry was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when entry was last modified (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "entryType", "title", "summary", "deviceModel", "androidVersion", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private profile document."
+    },
+    "/users/{userId}/history/{entryId}": {
+      "schema": { "$ref": "#/entities/PhoneHistoryEntry" },
+      "description": "Owner-only saved phone history records (snapshots, notes, and events)."
+    }
+  }
+}

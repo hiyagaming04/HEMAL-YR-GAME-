@@ -1,11 +1,9 @@
-<div align="center">
+# Phone History
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Clean native Jetpack Compose Android app with Google Sign-In (Credential Manager + Firebase Auth) and private Cloud Firestore backup for phone checkup snapshots and maintenance notes. The previous game and WebView wrapper have been removed.
 
-  <h1>Built with AI Studio</h2>
+## Build
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+```bash
+./gradlew :app:assembleDebug
+```
